@@ -570,9 +570,9 @@ class VideoRecorder: CDVPlugin {
     ) -> Data? {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return nil }
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer)
+        let context = ciContext ?? CIContext(options: [.useSoftwareRenderer: false])
 
-        guard let context = ciContext ?? CIContext(options: [.useSoftwareRenderer: false]),
-            let cgImage = context.createCGImage(ciImage, from: ciImage.extent) else {
+        guard let cgImage = context.createCGImage(ciImage, from: ciImage.extent) else {
             return nil
         }
 
